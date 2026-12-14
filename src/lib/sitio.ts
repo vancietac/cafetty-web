@@ -54,12 +54,12 @@ export const diferenciales = [
   },
   {
     titulo: "Repostería seleccionada",
-    texto: "Empanadas, croissants, brownies, sandiwches y galletas.",
+    texto: "Empanadas, croissants, brownies, sándwiches y galletas.",
   },
   {
-    titulo: "Tu pausa aqui..",
+    titulo: "Tu pausa aquí",
     texto:
-      "Musica agradable, aire acondicionado, enchufes y asientos cómodos para conversar.",
+      "Música agradable, aire acondicionado, enchufes y asientos cómodos para conversar.",
   },
 ];
 
@@ -84,7 +84,7 @@ export const destacados: Producto[] = [
     foto: u("1461023058943-07fcbe16d735", 800),
   },
   {
-    nombre: "Late frio",
+    nombre: "Latte frío",
     precio: 15,
     detalle: "Recién horneado",
     foto: u("1555507036-ab1f4038808a", 800),
