@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { verificarCaptcha } from "@/lib/captcha";
 import { consulta, consultarPuntos, type ResultadoPuntos } from "@/lib/puntos";
 
 export async function verPuntos(
@@ -18,5 +19,12 @@ export async function verPuntos(
     h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     h.get("x-real-ip") ||
     "desconocida";
+  const token = formulario.get("cf-turnstile-response");
+  if (!(await verificarCaptcha(typeof token === "string" ? token : null, ip))) {
+    return {
+      ok: false,
+      error: "No pudimos verificar que no eres un robot. Inténtalo de nuevo.",
+    };
+  }
   return consultarPuntos(datos.data, ip);
 }

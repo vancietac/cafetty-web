@@ -1,15 +1,22 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { Captcha } from "@/components/captcha";
 import { verPuntos } from "./acciones";
 
 export function FormularioPuntos() {
   const [resultado, accion, ocupado] = useActionState(verPuntos, null);
+  // El token del captcha sirve una sola vez: al enviar (ya leído en el formulario) se pide otro.
+  const [intento, setIntento] = useState(0);
+  const enviar = (formulario: FormData) => {
+    setIntento((n) => n + 1);
+    accion(formulario);
+  };
 
   return (
     <div className="grid gap-6">
       <form
-        action={accion}
+        action={enviar}
         className="grid gap-4 rounded-3xl bg-white p-8 shadow-sm"
       >
         <label className="grid gap-1 text-sm font-medium">
@@ -33,6 +40,7 @@ export function FormularioPuntos() {
             className="rounded-lg border border-cafe/20 focus:outline-tostado px-3 py-2 text-base font-normal"
           />
         </label>
+        <Captcha key={intento} />
         <button
           type="submit"
           disabled={ocupado}

@@ -10,7 +10,7 @@ Sitio público de la cafetería: inicio, menú, club de clientes, "Mis puntos" y
 
 El navegador envía el formulario a una acción del servidor del sitio (`src/app/puntos/acciones.ts`), que llama a `POST /api/club/puntos` de la aplicación con la clave secreta y la IP del visitante. La clave nunca llega al navegador. La aplicación exige identificador y primer apellido, devuelve solo el nombre de pila y los puntos, y limita las consultas por IP y por empresa.
 
-Pendiente al publicar: captcha invisible (Cloudflare Turnstile) en el formulario.
+El formulario usa el captcha de Cloudflare Turnstile (`NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`; sin ellas no hay captcha). En local se usan las claves de prueba de Cloudflare (ver `.env.example`).
 
 ## Contenido de relleno
 
