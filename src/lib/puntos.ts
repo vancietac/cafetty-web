@@ -28,7 +28,16 @@ export async function consultarPuntos(
   datos: z.infer<typeof consulta>,
   ipVisitante: string,
 ): Promise<ResultadoPuntos> {
-  const c = config.parse(process.env);
+  const cfg = config.safeParse(process.env);
+  // Sin conexión configurada con la aplicación (aún sin publicar): aviso, no error.
+  if (!cfg.success) {
+    return {
+      ok: false,
+      error:
+        "La consulta de puntos estará disponible pronto. Pregunta en caja.",
+    };
+  }
+  const c = cfg.data;
   try {
     const r = await fetch(new URL("/api/club/puntos", c.CAFETERIA_API_URL), {
       method: "POST",
