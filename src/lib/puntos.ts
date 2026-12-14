@@ -5,10 +5,19 @@ import { z } from "zod";
  * Consulta de puntos del club en la aplicación de la cafetería, desde el servidor del sitio:
  * la clave nunca llega al navegador.
  */
+// Tolera espacios y una "/" al final (errores comunes al copiar los valores en Vercel).
 const config = z.object({
-  CAFETERIA_API_URL: z.url(),
-  CLUB_EMPRESA: z.string().min(1),
-  CLUB_API_KEY: z.string().min(32),
+  CAFETERIA_API_URL: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/\/+$/, ""))
+    .pipe(z.url()),
+  CLUB_EMPRESA: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/\/+$/, "").toLowerCase())
+    .pipe(z.string().min(1)),
+  CLUB_API_KEY: z.string().trim().min(32),
 });
 
 export const consulta = z.object({
