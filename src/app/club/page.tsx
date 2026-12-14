@@ -9,7 +9,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Club de clientes",
-  description: `Acumula puntos en ${sitio.nombre} y canjéalos por productos.`,
+  description: `Acumula puntos por cada bebida producida en Cafetty en ${sitio.nombre} y canjéalos por productos.`,
 };
 
 const pasos = [
@@ -21,10 +21,7 @@ const pasos = [
     "Acumula puntos",
     "Da tu identificador al pedir. Cada producto del club suma sus puntos cuando pagas.",
   ],
-  [
-    "Canjea productos",
-    "Usa tus puntos para llevarte un café, un postre o un combo completo, sin pagar.",
-  ],
+  ["Canjea productos", "Usa tus puntos para llevarte una bebida, sin pagar."],
 ];
 
 const preguntas = [
@@ -51,7 +48,7 @@ export default async function PaginaClub() {
     <>
       <EncabezadoPagina
         titulo="Club de clientes"
-        texto="Cada compra suma. Tu próximo café puede ir por nuestra cuenta."
+        texto="Cada compra de una bebida hecha en Cafetty suma. Tu próximo café o infusión puede ir por nuestra cuenta."
         foto={fotos.club}
       />
       <section className="mx-auto max-w-6xl px-4 py-16">

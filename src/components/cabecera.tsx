@@ -70,12 +70,6 @@ export function Pie() {
             >
               Instagram
             </a>
-            <a
-              href={sitio.tiktok}
-              className="hover:text-crema underline-offset-4 hover:underline"
-            >
-              TikTok
-            </a>
           </div>
         </div>
       </div>

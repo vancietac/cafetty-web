@@ -7,34 +7,28 @@ const u = (id: string, w = 1600) =>
 
 export const sitio = {
   nombre: "Cafetty",
-  lema: "Porque vos lo merecés, el mejor café al mejor precio.",
+  lema: "Date el gusto, probá el mejor café al mejor precio",
   descripcion:
-    "Notas de café que despertarán tus sentidos y repostería que te sorprenderá. Cafetty es tu pausa para recargar energías.",
+    "Despertá tus sentidos con nuestros sabores y notas de café, disfrutá de una cuidadosa selección de repostería",
   ciudad: "Santa Cruz",
   direccion: "Calle Santa Bárbara entre Seoane y Cuéllar",
   referencia: "A media cuadra del Hospital San Juan de Dios",
   // Coordenadas del local (frente a la cafetería, a mitad de cuadra).
   mapa: "-17.779702,-63.186119",
   zonaHoraria: "America/La_Paz",
-  // Día de la semana (0 = domingo) → [abre, cierra] en horas decimales.
+  // Día de la semana (0 = domingo) → [abre, cierra] en horas decimales. Sin día = cerrado.
   horario: {
-    0: [9, 14],
-    1: [7.5, 20],
-    2: [7.5, 20],
-    3: [7.5, 20],
-    4: [7.5, 20],
-    5: [7.5, 20],
-    6: [8.5, 20],
+    1: [6.5, 19.5],
+    2: [6.5, 19.5],
+    3: [6.5, 19.5],
+    4: [6.5, 19.5],
+    5: [6.5, 19.5],
+    6: [7, 13],
   } as Record<number, [number, number]>,
-  horarios: [
-    "Lunes a viernes · 7:30 – 20:00",
-    "Sábados · 8:30 – 20:00",
-    "Domingos · 9:00 – 14:00",
-  ],
-  whatsapp: "59170000000",
+  horarios: ["Lunes a viernes · 6:30 – 19:30", "Sábados · 7:00 – 13:00"],
+  whatsapp: "59162808814",
   mensajeWhatsapp: "¡Hola Cafetty! Quiero hacer un pedido.",
-  instagram: "https://instagram.com/",
-  tiktok: "https://tiktok.com/",
+  instagram: "https://instagram.com/cafetty.bo/",
   moneda: "Bs",
 };
 
@@ -54,17 +48,18 @@ export const fotos = {
 
 export const diferenciales = [
   {
-    titulo: "Granos de los Yungas",
+    titulo: "Granos de calidad",
     texto:
-      "Café 100% boliviano, de pequeños productores, tostado en lotes pequeños.",
+      "Los mejores granos de café nacional, con una puntuación superior a 80 puntos.",
   },
   {
-    titulo: "Repostería casera",
-    texto: "Croissants, brownies y panqueques que horneamos cada mañana.",
+    titulo: "Repostería seleccionada",
+    texto: "Empanadas, croissants, brownies, sandiwches y galletas.",
   },
   {
-    titulo: "Un lugar para quedarte",
-    texto: "Wifi rápido, enchufes y mesas cómodas para trabajar o conversar.",
+    titulo: "Tu pausa aqui..",
+    texto:
+      "Musica agradable, aire acondicionado, enchufes y asientos cómodos para conversar.",
   },
 ];
 
@@ -78,24 +73,24 @@ export type Producto = {
 export const destacados: Producto[] = [
   {
     nombre: "Capuchino",
-    precio: 16,
+    precio: 12,
     detalle: "Cremoso, con latte art",
-    foto: u("1572442388796-11668a67e53d", 800),
+    foto: "/fotos/capuchino.jpg",
   },
   {
-    nombre: "Cold brew",
-    precio: 18,
+    nombre: "Americano",
+    precio: 12,
     detalle: "Infusionado 18 horas",
     foto: u("1461023058943-07fcbe16d735", 800),
   },
   {
-    nombre: "Croissant de mantequilla",
-    precio: 12,
+    nombre: "Late frio",
+    precio: 15,
     detalle: "Recién horneado",
     foto: u("1555507036-ab1f4038808a", 800),
   },
   {
-    nombre: "Brownie con fudge",
+    nombre: "Empanadas integrales",
     precio: 10,
     detalle: "Intenso y húmedo",
     foto: u("1606313564200-e75d5e30476c", 800),

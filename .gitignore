@@ -44,3 +44,6 @@ next-env.d.ts
 # Logo original (no se publica)
 /public/Caffety.png
 *:Zone.Identifier
+# Fotos originales del celular (traen ubicación GPS): solo se publican las recortadas .jpg
+/public/fotos/*.jpeg
+/public/fotos/*.png
