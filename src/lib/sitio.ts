@@ -6,10 +6,10 @@ const u = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
 
 export const sitio = {
-  nombre: "Caffetty",
+  nombre: "Cafetty",
   lema: "Porque vos lo merecés, el mejor café al mejor precio.",
   descripcion:
-    "Notas de café que despertarán tus sentidos y repostería que te sorprenderá. Caffetty es tu pausa para recargar energías.",
+    "Notas de café que despertarán tus sentidos y repostería que te sorprenderá. Cafetty es tu pausa para recargar energías.",
   ciudad: "Santa Cruz",
   direccion: "Calle Santa Bárbara entre Seoane y Cuéllar",
   referencia: "A media cuadra del Hospital San Juan de Dios",
@@ -32,7 +32,7 @@ export const sitio = {
     "Domingos · 9:00 – 14:00",
   ],
   whatsapp: "59170000000",
-  mensajeWhatsapp: "¡Hola Caffetty! Quiero hacer un pedido.",
+  mensajeWhatsapp: "¡Hola Cafetty! Quiero hacer un pedido.",
   instagram: "https://instagram.com/",
   tiktok: "https://tiktok.com/",
   moneda: "Bs",

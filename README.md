@@ -1,4 +1,4 @@
-# Sitio web de Caffetty
+# Sitio web de Cafetty
 
 Sitio público de la cafetería: inicio, menú, club de clientes, "Mis puntos" y visítanos.
 
