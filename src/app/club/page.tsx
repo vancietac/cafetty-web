@@ -4,6 +4,9 @@ import { EncabezadoPagina } from "@/components/encabezado-pagina";
 import { productosClub } from "@/lib/puntos";
 import { fotos, sitio } from "@/lib/sitio";
 
+// Se regenera cada 5 minutos con la lista de productos del club (aunque un intento falle).
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Club de clientes",
   description: `Acumula puntos en ${sitio.nombre} y canjéalos por productos.`,
