@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
+/* Estilo moderno y minimalista: blanco, negro y un solo acento. */
 @theme {
-  --color-crema: #faf6f0;
-  --color-arena: #efe6d8;
-  --color-cafe: #3b2416;
-  --color-tostado: #7a4a2a;
-  --color-caramelo: #c8894d;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --color-crema: #ffffff;
+  --color-arena: #f3f3f1;
+  --color-cafe: #141414;
+  --color-tostado: #b5652b;
+  --color-caramelo: #d9874a;
+  --font-serif: var(--font-titulos), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.75rem;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Títulos con letra sin serifa, fuerte y compacta. */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }

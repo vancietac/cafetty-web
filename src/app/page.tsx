@@ -132,7 +132,7 @@ export default function Inicio() {
 
       {/* Club */}
       <section className="mx-auto max-w-6xl px-4 py-20">
-        <div className="bg-cafe text-crema relative grid overflow-hidden rounded-[2rem] md:grid-cols-2">
+        <div className="bg-cafe text-crema relative grid overflow-hidden rounded-3xl md:grid-cols-2">
           <div className="p-10 sm:p-14">
             <p className="text-caramelo text-sm font-semibold tracking-widest uppercase">
               Club de clientes

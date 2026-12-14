@@ -14,7 +14,7 @@ export function Cabecera() {
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link
           href="/"
-          className="font-serif text-2xl font-semibold tracking-tight"
+          className="font-serif text-2xl font-extrabold tracking-tight"
         >
           {sitio.nombre}
         </Link>
@@ -37,7 +37,9 @@ export function Pie() {
     <footer className="bg-cafe text-crema/80 mt-24">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
         <div>
-          <p className="text-crema font-serif text-2xl">{sitio.nombre}</p>
+          <p className="text-crema font-serif text-2xl font-extrabold tracking-tight">
+            {sitio.nombre}
+          </p>
           <p className="mt-2 text-sm">{sitio.lema}</p>
         </div>
         <div className="text-sm">

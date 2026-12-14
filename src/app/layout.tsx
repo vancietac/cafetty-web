@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import { BotonWhatsapp } from "@/components/boton-whatsapp";
 import { Cabecera, Pie } from "@/components/cabecera";
 import { fotos, sitio } from "@/lib/sitio";
 import "./globals.css";
 
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
+const titulos = Manrope({ subsets: ["latin"], variable: "--font-titulos" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
@@ -49,7 +49,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="es" className={`${titulos.variable} ${inter.variable}`}>
       <body className="bg-crema text-cafe min-h-screen font-sans antialiased">
         <script
           type="application/ld+json"
