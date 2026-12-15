@@ -35,10 +35,10 @@ export const sitio = {
 export const fotos = {
   portada: u("1495474472287-4d71bcdd2085"),
   local: [
-    u("1453614512568-c4024d13c247", 900),
-    u("1554118811-1e0d58224f24", 900),
-    u("1600093463592-8e36ae95ef56", 900),
-    u("1521017432531-fbd92d768814", 900),
+    "/fotos/local-exterior.jpg",
+    "/fotos/local-interior-2.jpg",
+    "/fotos/local-interior-3.jpg",
+    "/fotos/local-interior-1.jpg",
   ],
   granos: u("1447933601403-0c6688de566e", 1200),
   proceso: u("1442512595331-e89e73853f31", 1200),
@@ -80,7 +80,7 @@ export const destacados: Producto[] = [
   {
     nombre: "Americano",
     precio: 12,
-    detalle: "Notas de Catuai rojo",
+    detalle: "Intensidad del Catuai rojo",
     foto: u("1461023058943-07fcbe16d735", 800),
   },
   {
@@ -92,7 +92,7 @@ export const destacados: Producto[] = [
   {
     nombre: "Empanadas integrales",
     precio: 10,
-    detalle: "Saludablemente sabrosa",
+    detalle: "Saludablemente sabrosas",
     foto: "/fotos/empanada-integral.jpg",
   },
 ];
