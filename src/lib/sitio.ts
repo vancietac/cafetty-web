@@ -122,7 +122,7 @@ export const menu: {
   },
   {
     categoria: "Bebidas frías",
-    foto: "/fotos/matcha-blue.jpg",
+    foto: "/fotos/bebidas-frias.jpg",
     productos: [
       { nombre: "Americano frío", precio: 15 },
       { nombre: "Latte frío", precio: 15 },
