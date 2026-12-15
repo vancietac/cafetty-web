@@ -20,10 +20,10 @@ export default function PaginaMenu() {
         {menu.map((c, i) => (
           <section
             key={c.categoria}
-            className="grid gap-8 md:grid-cols-5 md:items-start"
+            className="grid gap-8 md:grid-cols-5 md:items-center"
           >
             <div
-              className={`relative aspect-[4/3] overflow-hidden rounded-3xl md:col-span-2 ${i % 2 ? "md:order-last" : ""}`}
+              className={`relative aspect-square overflow-hidden rounded-3xl md:col-span-2 ${i % 2 ? "md:order-last" : ""}`}
             >
               <Image
                 src={c.foto}
