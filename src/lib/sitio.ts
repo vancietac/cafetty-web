@@ -80,19 +80,19 @@ export const destacados: Producto[] = [
   {
     nombre: "Americano",
     precio: 12,
-    detalle: "Infusionado 18 horas",
+    detalle: "Notas de Catuai rojo",
     foto: u("1461023058943-07fcbe16d735", 800),
   },
   {
     nombre: "Latte frío",
     precio: 15,
-    detalle: "Recién horneado",
+    detalle: "Siempre refrescante",
     foto: "/fotos/latte-frio.jpg",
   },
   {
     nombre: "Empanadas integrales",
     precio: 10,
-    detalle: "Intenso y húmedo",
+    detalle: "Saludablemente sabrosa",
     foto: "/fotos/empanada-integral.jpg",
   },
 ];
