@@ -138,10 +138,11 @@ export default function Inicio() {
               Club de clientes
             </p>
             <h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">
-              Cada compra suma. Tu próximo café va por nuestra cuenta.
+              Cada bebida que compras suma. Tu próximo café o infusión va por
+              nuestra cuenta.
             </h2>
             <p className="text-crema/75 mt-5">
-              Únete gratis en caja, acumula puntos con cada compra y canjéalos
+              Únete gratis en caja, acumula puntos por tus compras y canjéalos
               por productos.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

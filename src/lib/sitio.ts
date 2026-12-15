@@ -87,13 +87,13 @@ export const destacados: Producto[] = [
     nombre: "Latte frío",
     precio: 15,
     detalle: "Recién horneado",
-    foto: u("1555507036-ab1f4038808a", 800),
+    foto: "/fotos/latte-frio.jpg",
   },
   {
     nombre: "Empanadas integrales",
     precio: 10,
     detalle: "Intenso y húmedo",
-    foto: u("1606313564200-e75d5e30476c", 800),
+    foto: "/fotos/empanada-integral.jpg",
   },
 ];
 
@@ -103,41 +103,48 @@ export const menu: {
   productos: Producto[];
 }[] = [
   {
-    categoria: "Cafés",
+    categoria: "Bebidas calientes",
     foto: u("1541167760496-1628856ab772", 900),
     productos: [
       { nombre: "Espresso", precio: 10 },
       { nombre: "Americano", precio: 12 },
       {
         nombre: "Capuchino",
-        precio: 16,
+        precio: 12,
         detalle: "Espresso, leche vaporizada y espuma",
       },
-      { nombre: "Latte", precio: 17, detalle: "Suave, con más leche" },
-      {
-        nombre: "Filtrado V60",
-        precio: 18,
-        detalle: "Método manual, notas del grano",
-      },
+      { nombre: "Latte", precio: 12, detalle: "Suave, con más leche" },
+      { nombre: "Matcha", precio: 12 },
+      { nombre: "Matcha Blue", precio: 12 },
+      { nombre: "Chai latte", precio: 12 },
+      { nombre: "Frutos rojos", precio: 12 },
     ],
   },
   {
     categoria: "Bebidas frías",
-    foto: u("1517701604599-bb29b565090c", 900),
+    foto: "/fotos/matcha-blue.jpg",
     productos: [
-      { nombre: "Cold brew", precio: 18 },
-      { nombre: "Latte helado", precio: 18 },
-      { nombre: "Limonada de menta", precio: 12 },
+      { nombre: "Americano frio", precio: 15 },
+      { nombre: "Latte frio", precio: 15 },
+      { nombre: "Matcha frio", precio: 15 },
+      { nombre: "Matcha Blue frio", precio: 15 },
+      { nombre: "Chai latte frio", precio: 15 },
+      { nombre: "Frutos rojos", precio: 15 },
+      { nombre: "Adicional de escencias", precio: 3 },
     ],
   },
   {
     categoria: "Para acompañar",
-    foto: u("1528207776546-365bb710ee93", 900),
+    foto: "/fotos/croissant-chocolate.jpg",
     productos: [
-      { nombre: "Croissant de mantequilla", precio: 12 },
-      { nombre: "Brownie con fudge", precio: 10 },
-      { nombre: "Panqueques con frutas", precio: 22 },
-      { nombre: "Sándwich de pollo", precio: 25 },
+      { nombre: "Empanadas integrales (variedad)", precio: 10 },
+      { nombre: "Croissants (variedad)", precio: 9 },
+      { nombre: "Muffins (variedad)", precio: 12 },
+      { nombre: "Brownies", precio: 8 },
+      { nombre: "Galletas NY", precio: 10 },
+      { nombre: "Galletas Chips", precio: 10 },
+      { nombre: "Rollitos Royal", precio: 8 },
+      { nombre: "Sandwich de pernil", precio: 15 },
     ],
   },
 ];
