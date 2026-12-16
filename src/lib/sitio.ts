@@ -36,7 +36,7 @@ export const fotos = {
   portada: u("1495474472287-4d71bcdd2085"),
   local: [
     "/fotos/local-exterior.jpg",
-    "/fotos/local-interior-2.jpg",
+    "/fotos/local-barra.jpg",
     "/fotos/local-interior-3.jpg",
     "/fotos/local-interior-1.jpg",
   ],
@@ -135,7 +135,7 @@ export const menu: {
   },
   {
     categoria: "Para acompañar",
-    foto: "/fotos/croissant-chocolate.jpg",
+    foto: "/fotos/acompanar.jpg",
     productos: [
       { nombre: "Empanadas integrales (variedad)", precio: 10 },
       { nombre: "Croissants (variedad)", precio: 9 },
