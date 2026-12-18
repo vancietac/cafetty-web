@@ -35,10 +35,10 @@ export const sitio = {
 export const fotos = {
   portada: u("1495474472287-4d71bcdd2085"),
   local: [
-    "/fotos/local-exterior.jpg",
     "/fotos/local-barra.jpg",
+    "/fotos/local-asientos.jpg",
     "/fotos/local-interior-3.jpg",
-    "/fotos/local-interior-1.jpg",
+    "/fotos/local-salon.jpg",
   ],
   granos: u("1447933601403-0c6688de566e", 1200),
   proceso: u("1442512595331-e89e73853f31", 1200),
