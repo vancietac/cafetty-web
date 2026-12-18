@@ -81,7 +81,7 @@ export const destacados: Producto[] = [
     nombre: "Americano",
     precio: 12,
     detalle: "Intensidad del Catuai rojo",
-    foto: u("1461023058943-07fcbe16d735", 800),
+    foto: "/fotos/americano.jpg",
   },
   {
     nombre: "Latte frío",
