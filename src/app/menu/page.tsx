@@ -13,7 +13,7 @@ export default function PaginaMenu() {
     <>
       <EncabezadoPagina
         titulo="Menú"
-        texto="Preparado al momento, con granos bolivianos y repostería de la casa."
+        texto="Preparado al momento, con los mejores granos del país. Acompaña con una repostería cuidadosamente seleccionada."
         foto={fotos.barra}
       />
       <div className="mx-auto grid max-w-6xl gap-16 px-4 py-16">
