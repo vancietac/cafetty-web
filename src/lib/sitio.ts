@@ -93,7 +93,7 @@ export const destacados: Producto[] = [
     nombre: "Empanadas integrales",
     precio: 10,
     detalle: "Saludablemente sabrosas",
-    foto: "/fotos/empanada-integral.jpg",
+    foto: "/fotos/ricota-guayaba-papel.jpg",
   },
 ];
 
