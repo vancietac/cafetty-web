@@ -168,3 +168,12 @@ export const resenas = [
 
 export const enlaceWhatsapp = () =>
   `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(sitio.mensajeWhatsapp)}`;
+
+/** Resumen de puntos del club (página Club): puntos por compra y puntos para canjear. */
+export const puntosClub: { grupo: string; puntos: number; canje: number }[] = [
+  { grupo: "Espresso simple", puntos: 0.8, canje: 8 },
+  { grupo: "Bebidas calientes", puntos: 1, canje: 10 },
+  { grupo: "Bebidas calientes más esencia", puntos: 1.2, canje: 12 },
+  { grupo: "Bebidas frías", puntos: 1.2, canje: 12 },
+  { grupo: "Bebidas frías más esencia", puntos: 1.4, canje: 14 },
+];

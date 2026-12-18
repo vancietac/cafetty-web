@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EncabezadoPagina } from "@/components/encabezado-pagina";
-import { productosClub } from "@/lib/puntos";
-import { fotos, sitio } from "@/lib/sitio";
-
-// Se regenera cada 5 minutos con la lista de productos del club (aunque un intento falle).
-export const revalidate = 300;
+import { fotos, puntosClub, sitio } from "@/lib/sitio";
 
 export const metadata: Metadata = {
   title: "Club de clientes",
@@ -36,14 +32,10 @@ const preguntas = [
   ],
 ];
 
-const puntos = (v: number | null) =>
-  v === null
-    ? "—"
-    : new Intl.NumberFormat("es-BO", { maximumFractionDigits: 1 }).format(v);
+const puntos = (v: number) =>
+  new Intl.NumberFormat("es-BO", { maximumFractionDigits: 1 }).format(v);
 
-export default async function PaginaClub() {
-  const productos = await productosClub();
-  const categorias = [...new Set((productos ?? []).map((p) => p.categoria))];
+export default function PaginaClub() {
   return (
     <>
       <EncabezadoPagina
@@ -80,56 +72,34 @@ export default async function PaginaClub() {
           Cuántos puntos sumas con cada producto y cuántos necesitas para
           llevártelo gratis.
         </p>
-        {productos === null ? (
-          <p className="text-cafe/70 mt-6 rounded-2xl bg-white p-5 shadow-sm">
-            Por ahora no podemos mostrar la lista. Pregunta en caja.
-          </p>
-        ) : productos.length === 0 ? (
-          <p className="text-cafe/70 mt-6 rounded-2xl bg-white p-5 shadow-sm">
-            Pronto publicaremos los productos del club.
-          </p>
-        ) : (
-          <div className="mt-6 overflow-x-auto rounded-3xl bg-white shadow-sm">
-            <table className="w-full text-left">
-              <thead className="bg-cafe text-crema text-sm">
-                <tr>
-                  <th className="px-5 py-3 font-semibold">Producto</th>
-                  <th className="px-5 py-3 text-right font-semibold">
-                    Puntos por compra
-                  </th>
-                  <th className="px-5 py-3 text-right font-semibold">
-                    Puntos para canjear
-                  </th>
+        <div className="mt-6 overflow-x-auto rounded-3xl bg-white shadow-sm">
+          <table className="w-full text-left">
+            <thead className="bg-cafe text-crema text-sm">
+              <tr>
+                <th className="px-5 py-3 font-semibold">Producto</th>
+                <th className="px-5 py-3 text-right font-semibold">
+                  Puntos por compra
+                </th>
+                <th className="px-5 py-3 text-right font-semibold">
+                  Puntos para canjear
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-arena divide-y">
+              {puntosClub.map((p) => (
+                <tr key={p.grupo}>
+                  <td className="px-5 py-3">{p.grupo}</td>
+                  <td className="px-5 py-3 text-right font-serif tabular-nums">
+                    {puntos(p.puntos)}
+                  </td>
+                  <td className="text-tostado px-5 py-3 text-right font-serif font-semibold tabular-nums">
+                    {puntos(p.canje)}
+                  </td>
                 </tr>
-              </thead>
-              {categorias.map((cat) => (
-                <tbody key={cat} className="divide-arena divide-y">
-                  <tr className="bg-arena/50">
-                    <th
-                      colSpan={3}
-                      className="text-tostado px-5 py-2 text-sm font-semibold"
-                    >
-                      {cat}
-                    </th>
-                  </tr>
-                  {productos
-                    .filter((p) => p.categoria === cat)
-                    .map((p) => (
-                      <tr key={p.producto}>
-                        <td className="px-5 py-3">{p.producto}</td>
-                        <td className="px-5 py-3 text-right font-serif tabular-nums">
-                          {puntos(p.puntos)}
-                        </td>
-                        <td className="text-tostado px-5 py-3 text-right font-serif font-semibold tabular-nums">
-                          {puntos(p.canje)}
-                        </td>
-                      </tr>
-                    ))}
-                </tbody>
               ))}
-            </table>
-          </div>
-        )}
+            </tbody>
+          </table>
+        </div>
       </section>
       <section className="mx-auto max-w-3xl px-4">
         <h2 className="font-serif text-3xl font-semibold">
