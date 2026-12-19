@@ -52,6 +52,14 @@ export default function PaginaClub() {
               </span>
               <p className="mt-5 font-serif text-2xl font-semibold">{t}</p>
               <p className="text-cafe/70 mt-2">{d}</p>
+              {i === 0 && (
+                <Link
+                  href="/puntos/registro"
+                  className="text-tostado mt-3 inline-block font-semibold underline"
+                >
+                  O regístrate tú mismo
+                </Link>
+              )}
             </li>
           ))}
         </ol>
