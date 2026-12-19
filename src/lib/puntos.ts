@@ -195,3 +195,133 @@ export async function productosClub(): Promise<ProductoClub[] | null> {
     return null;
   }
 }
+
+export const registro = z.object({
+  identificador: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(
+      /^[a-z0-9._-]{3,30}$/,
+      "El identificador debe tener de 3 a 30 letras o números (sin espacios). Ej: tu carnet o NIT.",
+    ),
+  nombre: z.string().trim().min(1, "Escribe tu nombre").max(100),
+  apellido: z.string().trim().min(1, "Escribe tu primer apellido").max(100),
+  correo: z.email("Escribe un correo válido").max(200),
+  celular: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/[\s-]/g, ""))
+    .pipe(
+      z
+        .string()
+        .regex(
+          /^(\+?[0-9]{6,15})?$/,
+          "Escribe un celular válido (solo números)",
+        ),
+    ),
+});
+
+export type ResultadoRegistro =
+  { ok: true; correo: string } | { ok: false; error: string };
+
+const mensajesRegistro: Record<number, string> = {
+  409: "Ese identificador ya está registrado en el club. Consulta tus puntos o pregunta en caja.",
+  429: "Hiciste muchos registros seguidos. Inténtalo de nuevo mañana.",
+};
+
+/**
+ * Pide a la aplicación el registro al club: no crea al socio, le envía al correo un enlace
+ * (a `enlace`, la página de confirmación del sitio) que vence en 24 horas.
+ */
+export async function solicitarRegistro(
+  datos: z.infer<typeof registro>,
+  enlace: string,
+  ipVisitante: string,
+): Promise<ResultadoRegistro> {
+  const cfg = config.safeParse(process.env);
+  if (!cfg.success)
+    return { ok: false, error: "El registro estará disponible pronto." };
+  const c = cfg.data;
+  try {
+    const r = await fetch(new URL("/api/club/registro", c.CAFETERIA_API_URL), {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${c.CLUB_API_KEY}`,
+        "Content-Type": "application/json",
+        "X-Cliente-IP": ipVisitante,
+      },
+      body: JSON.stringify({ empresa: c.CLUB_EMPRESA, ...datos, enlace }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000),
+    });
+    if (r.ok) return { ok: true, correo: datos.correo };
+    if (r.status === 401) console.error("Registro al club: clave rechazada");
+    return {
+      ok: false,
+      error:
+        mensajesRegistro[r.status] ??
+        "No pudimos registrarte. Revisa los datos o inténtalo más tarde.",
+    };
+  } catch (e) {
+    console.error("Registro al club:", e);
+    return {
+      ok: false,
+      error: "No pudimos registrarte. Inténtalo más tarde.",
+    };
+  }
+}
+
+export type ResultadoConfirmacion =
+  | { ok: true; nombre: string; identificador: string }
+  | { ok: false; error: string };
+
+const mensajesConfirmacion: Record<number, string> = {
+  409: "Ese identificador ya fue registrado en el club.",
+  410: "El enlace no es válido, ya se usó o venció. Si aún no eres socio, regístrate de nuevo.",
+  429: "Demasiados intentos seguidos. Espera un minuto y abre el enlace de nuevo.",
+};
+
+/** Confirma el registro con el token del enlace del correo: crea al socio. */
+export async function confirmarRegistro(
+  token: string,
+  ipVisitante: string,
+): Promise<ResultadoConfirmacion> {
+  const cfg = config.safeParse(process.env);
+  if (!cfg.success)
+    return { ok: false, error: "El registro estará disponible pronto." };
+  const c = cfg.data;
+  try {
+    const r = await fetch(
+      new URL("/api/club/registro/confirmar", c.CAFETERIA_API_URL),
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${c.CLUB_API_KEY}`,
+          "Content-Type": "application/json",
+          "X-Cliente-IP": ipVisitante,
+        },
+        body: JSON.stringify({ empresa: c.CLUB_EMPRESA, token }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    if (r.ok)
+      return {
+        ok: true,
+        ...((await r.json()) as { nombre: string; identificador: string }),
+      };
+    return {
+      ok: false,
+      error:
+        mensajesConfirmacion[r.status] ??
+        "No pudimos confirmar tu registro. Inténtalo más tarde.",
+    };
+  } catch (e) {
+    console.error("Confirmación de registro:", e);
+    return {
+      ok: false,
+      error: "No pudimos confirmar tu registro. Inténtalo más tarde.",
+    };
+  }
+}
