@@ -108,6 +108,9 @@ export default function PaginaClub() {
             </tbody>
           </table>
         </div>
+        <p className="bg-tostado mt-4 rounded-2xl px-5 py-3 font-semibold text-white shadow-sm">
+          Las promociones que ya tienen descuento no acumulan puntos.
+        </p>
       </section>
       <section className="mx-auto max-w-3xl px-4">
         <h2 className="font-serif text-3xl font-semibold">
