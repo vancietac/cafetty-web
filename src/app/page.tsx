@@ -7,7 +7,7 @@ import {
   diferenciales,
   enlaceWhatsapp,
   fotos,
-  resenas,
+  razones,
   sitio,
 } from "@/lib/sitio";
 
@@ -195,23 +195,16 @@ export default function Inicio() {
         </div>
       </section>
 
-      {/* Reseñas */}
+      {/* Por qué venir */}
       <section className="mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-center font-serif text-4xl font-semibold sm:text-5xl">
-          Lo que dicen de nosotros
+          Por qué venir a Cafetty
         </h2>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {resenas.map((r) => (
-            <li key={r.autor} className="rounded-3xl bg-white p-8 shadow-sm">
-              <p className="text-caramelo text-lg" aria-label="5 estrellas">
-                ★★★★★
-              </p>
-              <p className="mt-3 font-serif text-xl leading-snug">
-                “{r.texto}”
-              </p>
-              <p className="text-cafe/60 mt-4 text-sm font-medium">
-                — {r.autor}
-              </p>
+          {razones.map((r) => (
+            <li key={r.titulo} className="rounded-3xl bg-white p-8 shadow-sm">
+              <p className="font-serif text-2xl font-semibold">{r.titulo}</p>
+              <p className="text-cafe/70 mt-3">{r.texto}</p>
             </li>
           ))}
         </ul>

@@ -151,20 +151,22 @@ export const menu: {
   },
 ];
 
-/** Reseñas de RELLENO: reemplazar por reales (con permiso del cliente). */
-export const resenas = [
+/**
+ * "Por qué venir" (portada): lo que ofrece el café, en su propia voz. No son reseñas: si más
+ * adelante hay reseñas de clientes reales (con su permiso), irían en otra sección.
+ */
+export const razones = [
   {
-    texto: "El mejor capuchino de Santa Cruz. Volvemos cada semana.",
-    autor: "Mariana",
+    titulo: "Para trabajar tranquilo",
+    texto: "Un lugar tranquilo para concentrarte, con tu café al lado.",
   },
   {
-    texto:
-      "Lugar tranquilo para trabajar, buen wifi y el cold brew es buenísimo.",
-    autor: "Diego",
+    titulo: "Bebidas frías excelentes",
+    texto: "Preparadas al momento, siempre refrescantes.",
   },
   {
-    texto: "Los croissants salen calientitos en la mañana. Atención de diez.",
-    autor: "Carla",
+    titulo: "Capuchinos con buenos granos",
+    texto: "Hechos con los mejores granos del país.",
   },
 ];
 
