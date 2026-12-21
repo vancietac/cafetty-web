@@ -160,16 +160,17 @@ export const razones = [
   {
     titulo: "Un lugar para compartir",
     texto:
-      "Vení con tus amigos, compañeros de trabajo o estudio: tendrás un lugar acogedor, con buena música y muchas cosas más.",
+      "Vení con tus amigos, compañeros de trabajo o estudio: tendrás un lugar acogedor, climatizado, con buena música y muchas cosas más.",
   },
   {
-    titulo: "Por el café, pero también tenemos otras bebidas",
+    titulo: "Buen café y más...",
     texto:
-      "Amamos el café, pero también te ofrecemos una variedad de bebidas, como ser: té matcha, té chai y té frutos del bosque, todo preparado con mucho cariño.",
+      "Amamos el café, pero también preparamos otras bebidas calientes y frias, como ser: Matchas, Chai y Frutos del bosque.",
   },
   {
-    titulo: "Capuchinos con buenos granos",
-    texto: "Hechos con los mejores granos del país.",
+    titulo: "Nuestra repostería",
+    texto:
+      "Encontrarás una variedad cuidadosamente seleccionada en sabores dulces y salados",
   },
 ];
 
