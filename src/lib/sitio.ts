@@ -54,7 +54,8 @@ export const diferenciales = [
   },
   {
     titulo: "Repostería seleccionada",
-    texto: "Empanadas, croissants, brownies, sándwiches y galletas.",
+    texto:
+      "Empanadas, facturas, bombitas, croissants, brownies, muffins, sándwiches y galletas.",
   },
   {
     titulo: "Tu pausa aquí",
