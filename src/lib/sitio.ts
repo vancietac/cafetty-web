@@ -158,12 +158,14 @@ export const menu: {
  */
 export const razones = [
   {
-    titulo: "Para trabajar tranquilo",
-    texto: "Un lugar tranquilo para concentrarte, con tu café al lado.",
+    titulo: "Un lugar para compartir",
+    texto:
+      "Vení con tus amigos, compañeros de trabajo o estudio: tendrás un lugar acogedor, con buena música y muchas cosas más.",
   },
   {
-    titulo: "Bebidas frías excelentes",
-    texto: "Preparadas al momento, siempre refrescantes.",
+    titulo: "Por el café, pero también tenemos otras bebidas",
+    texto:
+      "Amamos el café, pero también te ofrecemos una variedad de bebidas, como ser: té matcha, té chai y té frutos del bosque, todo preparado con mucho cariño.",
   },
   {
     titulo: "Capuchinos con buenos granos",
