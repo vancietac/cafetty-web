@@ -108,7 +108,11 @@ export const menu: {
   {
     categoria: "Bebidas calientes",
     foto: u("1541167760496-1628856ab772", 900),
-    fotos: ["/fotos/capuchino.jpg", "/fotos/americano.jpg"],
+    fotos: [
+      "/fotos/capuchino.jpg",
+      "/fotos/americano.jpg",
+      "/fotos/matcha-caliente.jpg",
+    ],
     productos: [
       { nombre: "Espresso", precio: 10 },
       { nombre: "Americano", precio: 12 },
