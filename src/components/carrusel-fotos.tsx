@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 /**
- * Fotos en un cuadro, con flechas y puntos para pasarlas en orden. Avanza sola cada 7 s;
+ * Fotos en un cuadro, con flechas y puntos para pasarlas en orden. Avanza sola cada 5 s;
  * al cambiar de foto a mano, el conteo vuelve a empezar.
  */
 export function CarruselFotos({
@@ -18,7 +18,7 @@ export function CarruselFotos({
   const ir = (i: number) => setActual((i + fotos.length) % fotos.length);
 
   useEffect(() => {
-    const t = setTimeout(() => setActual((a) => (a + 1) % fotos.length), 7_000);
+    const t = setTimeout(() => setActual((a) => (a + 1) % fotos.length), 5_000);
     return () => clearTimeout(t);
   }, [actual, fotos.length]);
 
