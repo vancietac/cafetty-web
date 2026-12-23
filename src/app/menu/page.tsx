@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CarruselFotos } from "@/components/carrusel-fotos";
 import { EncabezadoPagina } from "@/components/encabezado-pagina";
 import { fotos, menu, sitio } from "@/lib/sitio";
 
@@ -25,13 +26,17 @@ export default function PaginaMenu() {
             <div
               className={`relative aspect-square overflow-hidden rounded-3xl md:col-span-2 ${i % 2 ? "md:order-last" : ""}`}
             >
-              <Image
-                src={c.foto}
-                alt={c.categoria}
-                fill
-                className="object-cover"
-                sizes="(min-width: 768px) 40vw, 100vw"
-              />
+              {c.fotos && c.fotos.length > 1 ? (
+                <CarruselFotos fotos={c.fotos} alt={c.categoria} />
+              ) : (
+                <Image
+                  src={c.foto}
+                  alt={c.categoria}
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                />
+              )}
             </div>
             <div className="md:col-span-3">
               <h2 className="font-serif text-4xl font-semibold">

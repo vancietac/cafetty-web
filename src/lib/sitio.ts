@@ -101,11 +101,14 @@ export const destacados: Producto[] = [
 export const menu: {
   categoria: string;
   foto: string;
+  /** Si hay varias fotos, se muestran en un carrusel (en este orden) en lugar de `foto`. */
+  fotos?: string[];
   productos: Producto[];
 }[] = [
   {
     categoria: "Bebidas calientes",
     foto: u("1541167760496-1628856ab772", 900),
+    fotos: ["/fotos/capuchino.jpg", "/fotos/americano.jpg"],
     productos: [
       { nombre: "Espresso", precio: 10 },
       { nombre: "Americano", precio: 12 },
@@ -124,6 +127,11 @@ export const menu: {
   {
     categoria: "Bebidas frías",
     foto: "/fotos/bebidas-frias.jpg",
+    fotos: [
+      "/fotos/bebidas-frias.jpg",
+      "/fotos/latte-frio.jpg",
+      "/fotos/matcha-frio.jpg",
+    ],
     productos: [
       { nombre: "Americano frío", precio: 15 },
       { nombre: "Latte frío", precio: 15 },
@@ -137,6 +145,7 @@ export const menu: {
   {
     categoria: "Para acompañar",
     foto: "/fotos/acompanar.jpg",
+    fotos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `/fotos/acompanar-${n}.jpg`),
     productos: [
       { nombre: "Empanadas integrales (variedad)", precio: 10 },
       { nombre: "Croissants (variedad)", precio: 9 },
