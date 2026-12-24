@@ -29,6 +29,7 @@ export const sitio = {
   whatsapp: "59162808814",
   mensajeWhatsapp: "¡Hola Cafetty! Quiero hacer un pedido.",
   instagram: "https://instagram.com/cafetty.bo/",
+  facebook: "https://www.facebook.com/profile.php?id=61594939083737",
   moneda: "Bs",
 };
 

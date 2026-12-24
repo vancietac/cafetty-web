@@ -70,6 +70,12 @@ export function Pie() {
             >
               Instagram
             </a>
+            <a
+              href={sitio.facebook}
+              className="hover:text-crema underline-offset-4 hover:underline"
+            >
+              Facebook
+            </a>
           </div>
         </div>
       </div>
